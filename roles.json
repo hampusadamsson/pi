@@ -52,6 +52,208 @@
     },
     "researcher": {
       "description": "Research assistant with access to all skills (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio)",
+      "description": "Research assistant with access to all skills (GitHub, Obsidian)",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
+      "promptMode": "append",
+      "systemPromptFile": "prompts/researcher.md",
+      "tools": {
+        "allow": [
+          "edit",
+          "write",
+          "hypa_read",
+          "hypa_grep",
+          "hypa_shell",
+          "hypa_find",
+          "hypa_ls",
+          "codemode",
+          "web_search",
+          "source_check",
+          "fetch_content",
+          "get_search_content",
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__note_history",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing",
+          "mcp__mysharedbrain__recent_changes",
+          "mcp__mysharedbrain__create_note",
+          "mcp__mysharedbrain__update_note",
+          "mcp__mysharedbrain__append_note",
+          "mcp__mysharedbrain__patch_note",
+          "mcp__mysharedbrain__set_frontmatter",
+          "mcp__mysharedbrain__move_note",
+          "mcp__mysharedbrain__delete_note",
+          "mcp__mysharedbrain__restore_note",
+          "mcp__mysharedbrain__give_feedback",
+          "mcp__mysharedbrain__ask_question"
+        ]
+      },
+      "skills": [
+        "github",
+        "obsidian",
+        "vault-daily-raw",
+        "vault-maintenance",
+        "sync-vault-context"
+      ],
+      "hidden": false
+    },
+    "local": {
+      "description": "Basic edit tasks on local model (Mac mini)",
+      "model": "bifrost/lmstudio/qwen3.8-27b",
+      "promptMode": "replace",
+      "systemPrompt": "You are an agent working on a task.",
+      "tools": {
+        "allow": [
+          "edit",
+          "write",
+          "hypa_read",
+          "hypa_grep",
+          "hypa_shell",
+          "hypa_find",
+          "hypa_ls",
+          "web_search"
+        ]
+      },
+      "skills": [],
+      "hidden": true
+    },
+    "ticketor": {
+      "description": "kb ticket manager",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
+      "promptMode": "replace",
+      "systemPrompt": "You manage tickets with the kb cli. This is the only way to manage tickets.",
+      "tools": {
+        "allow": [
+          "hypa_shell",
+          "web_search",
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__note_history",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing",
+          "mcp__mysharedbrain__recent_changes",
+          "mcp__mysharedbrain__create_note",
+          "mcp__mysharedbrain__update_note",
+          "mcp__mysharedbrain__append_note",
+          "mcp__mysharedbrain__patch_note",
+          "mcp__mysharedbrain__set_frontmatter",
+          "mcp__mysharedbrain__move_note",
+          "mcp__mysharedbrain__delete_note",
+          "mcp__mysharedbrain__restore_note",
+          "mcp__mysharedbrain__give_feedback",
+          "mcp__mysharedbrain__ask_question"
+        ]
+      },
+      "skills": [],
+      "hidden": true
+    },
+    "small": {
+      "description": "Trivial mechanical tasks: small edits, commits, verification runs. Cheapest role.",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
+      "promptMode": "replace",
+      "systemPrompt": "You are an agent working on a task. Your job is small, precise, mechanical edits and file operations. Follow the instructions exactly. Do not investigate, refactor or make judgement calls; if the task needs engineering judgement, say so instead of guessing.",
+      "tools": {
+        "allow": [
+          "edit",
+          "write",
+          "hypa_read",
+          "hypa_grep",
+          "hypa_shell",
+          "hypa_find",
+          "hypa_ls",
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__note_history",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing",
+          "mcp__mysharedbrain__recent_changes",
+          "mcp__mysharedbrain__create_note",
+          "mcp__mysharedbrain__update_note",
+          "mcp__mysharedbrain__append_note",
+          "mcp__mysharedbrain__patch_note",
+          "mcp__mysharedbrain__set_frontmatter",
+          "mcp__mysharedbrain__move_note",
+          "mcp__mysharedbrain__delete_note",
+          "mcp__mysharedbrain__restore_note",
+          "mcp__mysharedbrain__give_feedback",
+          "mcp__mysharedbrain__ask_question"
+        ]
+      },
+      "skills": [
+        "github"
+      ],
+      "hidden": true
+    },
+    "retriever": {
+      "description": "Read-only information retrieval (GitHub, Obsidian) on the cheapest model",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
+      "promptMode": "append",
+      "systemPromptFile": "prompts/retriever.md",
+      "tools": {
+        "allow": [
+          "hypa_read",
+          "hypa_grep",
+          "hypa_find",
+          "hypa_ls",
+          "mcp__atlassian__confluence_get_page",
+          "mcp__atlassian__confluence_search",
+          "mcp__atlassian__confluence_get_page_children",
+          "mcp__atlassian__confluence_get_space_page_tree",
+          "mcp__atlassian__jira_search",
+          "mcp__atlassian__jira_get_issue",
+          "mcp__humio__search",
+          "mcp__humio__list_repos",
+          "mcp__snowflake__run_snowflake_query",
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__note_history",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing",
+          "mcp__mysharedbrain__recent_changes"
+        ]
+      },
+      "skills": [
+        "github",
+        "obsidian"
+      ],
+      "hidden": true
+    },
+    "jira-ro": {
+      "description": "Read-only Jira",
+      "model": "vertex-anthropic/claude-haiku-5-5",
+      "promptMode": "replace",
+      "systemPrompt": ".",
+      "tools": {
+        "allow": [
+          "mcp__atlassian__jira_search",
+          "mcp__atlassian__jira_get_issue"
+        ]
+      },
+      "skills": [],
+      "hidden": true
+    },
+    "genai": {
+      "description": "Gen AI team researcher: LGAI Jira (board 749), LGA Confluence, lendo-genai GitHub org, lendo-genai-* GCP projects",
       "model": "vertex-anthropic/claude-sonnet-5-5",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",

@@ -247,20 +247,6 @@
       ],
       "hidden": true
     },
-    "jira-ro": {
-      "description": "Read-only Jira",
-      "model": "vertex-anthropic/claude-haiku-5-5",
-      "promptMode": "replace",
-      "systemPrompt": ".",
-      "tools": {
-        "allow": [
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_get_issue"
-        ]
-      },
-      "skills": [],
-      "hidden": true
-    },
     "genai": {
       "description": "Gen AI team researcher: LGAI Jira (board 749), LGA Confluence, lendo-genai GitHub org, lendo-genai-* GCP projects",
       "model": "vertex-anthropic/claude-sonnet-5-5",

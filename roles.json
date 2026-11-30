@@ -8,7 +8,7 @@
   "roles": {
     "work": {
       "description": "Senior dev. Write and test code",
-      "model": "vertex-anthropic/claude-sonnet-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "systemPrompt": "You are a developer. You are direct, efficient and brief.",
       "promptMode": "replace",
       "tools": {
@@ -19,18 +19,28 @@
           "hypa_grep",
           "hypa_shell",
           "hypa_find",
-          "hypa_ls"
+          "hypa_ls",
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing"
         ],
         "deny": []
       },
       "skills": [
         "obsidian",
-        "github"
+        "github",
+        "kubectl"
       ]
     },
     "architect": {
       "description": "Delegator: plans and reviews, does all work through subagents",
-      "model": "vertex-anthropic/claude-sonnet-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/architect.md",
       "tools": {
@@ -52,8 +62,7 @@
     },
     "researcher": {
       "description": "Research assistant with access to all skills (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio)",
-      "description": "Research assistant with access to all skills (GitHub, Obsidian)",
-      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
+      "model": "vertex-anthropic/claude-sonnet-5-5",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
       "tools": {
@@ -409,59 +418,6 @@
       },
       "skills": [],
       "hidden": true
-    },
-    "genai": {
-      "description": "Gen AI team researcher: LGAI Jira (board 749), LGA Confluence, lendo-genai GitHub org, lendo-genai-* GCP projects",
-      "model": "vertex-anthropic/claude-sonnet-5-5",
-      "promptMode": "append",
-      "systemPromptFile": "prompts/genai.md",
-      "tools": {
-        "allow": [
-          "edit",
-          "write",
-          "hypa_read",
-          "hypa_grep",
-          "hypa_shell",
-          "hypa_find",
-          "hypa_ls",
-          "codemode",
-          "web_search",
-          "source_check",
-          "fetch_content",
-          "get_search_content",
-          "mcp__atlassian__confluence_add_label",
-          "mcp__atlassian__confluence_get_page",
-          "mcp__atlassian__confluence_create_page",
-          "mcp__atlassian__confluence_move_page",
-          "mcp__atlassian__confluence_search",
-          "mcp__atlassian__confluence_update_page_section",
-          "mcp__atlassian__confluence_get_page_children",
-          "mcp__atlassian__confluence_update_page",
-          "mcp__atlassian__confluence_get_space_page_tree",
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_create_issue",
-          "mcp__atlassian__jira_get_issue",
-          "mcp__atlassian__jira_update_issue",
-          "mcp__atlassian__jira_add_comment",
-          "mcp__atlassian__confluence_add_comment",
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
-          "mcp__snowflake__run_snowflake_query"
-        ]
-      },
-      "skills": [
-        "jira",
-        "confluence",
-        "github",
-        "obsidian",
-        "snowflake",
-        "vault-daily-raw",
-        "vault-maintenance",
-        "humio",
-        "sync-vault-context",
-        "genai-weekly"
-      ],
-      "hidden": false
     }
   }
 }

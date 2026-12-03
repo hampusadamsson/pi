@@ -120,7 +120,7 @@
     },
     "ticketor": {
       "description": "kb ticket manager",
-      "model": "vertex-anthropic/claude-haiku-5-5",
+      "model": "agentrouter/claude-haiku-5-5",
       "promptMode": "replace",
       "systemPrompt": "You manage tickets with the kb cli. This is the only way to manage tickets.",
       "tools": {
@@ -134,7 +134,7 @@
     },
     "small": {
       "description": "Trivial mechanical tasks: small edits, commits, verification runs. Cheapest role.",
-      "model": "vertex-anthropic/claude-haiku-5-5",
+      "model": "agentrouter/claude-haiku-5-5",
       "promptMode": "replace",
       "systemPrompt": "You are an agent working on a task. Your job is small, precise, mechanical edits and file operations. Follow the instructions exactly. Do not investigate, refactor or make judgement calls; if the task needs engineering judgement, say so instead of guessing.",
       "tools": {
@@ -155,7 +155,7 @@
     },
     "retriever": {
       "description": "Read-only information retrieval (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio) on the cheapest model",
-      "model": "vertex-anthropic/claude-haiku-5-5",
+      "model": "agentrouter/claude-haiku-5-5",
       "promptMode": "append",
       "systemPromptFile": "prompts/retriever.md",
       "tools": {
@@ -243,7 +243,7 @@
     },
     "humio": {
       "description": "Humio + Snowflake log/query investigation",
-      "model": "vertex-anthropic/claude-haiku-5-5",
+      "model": "agentrouter/claude-haiku-5-5",
       "promptMode": "replace",
       "systemPromptFile": "prompts/humio.md",
       "tools": {
@@ -258,7 +258,7 @@
     },
     "jira-ro": {
       "description": "Read-only Jira",
-      "model": "vertex-anthropic/claude-haiku-5-5",
+      "model": "agentrouter/claude-haiku-5-5",
       "promptMode": "replace",
       "systemPrompt": ".",
       "tools": {

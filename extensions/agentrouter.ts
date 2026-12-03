@@ -348,6 +348,7 @@ function errorResponse(status: number, message: string, headers?: HeadersInit): 
 
 const GROUPS_BY_MODEL: Record<string, string> = {
 	"claude-sonnet-5-5": "genai_gateway_dev_use + Lendo-Sweden",
+	"claude-haiku-5-5": "genai_gateway_dev_use + Lendo-Sweden",
 	"gemini-4-carbon": "genai_gateway_dev_use + dml_snowflake_dev_admin",
 };
 
@@ -479,6 +480,7 @@ function buildProvider() {
 		},
 		models: [
 			{ ...MODEL_DEFAULTS, id: "claude-sonnet-5-5", name: "claude-sonnet-5-5" },
+			{ ...MODEL_DEFAULTS, id: "claude-haiku-5-5", name: "claude-haiku-5-5" },
 			{ ...MODEL_DEFAULTS, id: "gemini-4-carbon", name: "gemini-4-carbon" },
 		],
 		api: withAuthStreams(openAICompletionsApi(), manager),

@@ -8,7 +8,7 @@
   "roles": {
     "work": {
       "description": "Senior dev. Write and test code",
-      "model": "vertex-anthropic/claude-sonnet-5-5",
+      "model": "agentrouter/claude-sonnet-5-5",
       "systemPrompt": "You are a developer. You are direct, efficient and brief.",
       "promptMode": "replace",
       "tools": {
@@ -31,7 +31,7 @@
     },
     "architect": {
       "description": "Delegator: plans and reviews, does all work through subagents",
-      "model": "vertex-anthropic/claude-sonnet-5-5",
+      "model": "agentrouter/claude-sonnet-5-5",
       "promptMode": "append",
       "systemPromptFile": "prompts/architect.md",
       "tools": {
@@ -53,7 +53,7 @@
     },
     "researcher": {
       "description": "Research assistant with access to all skills (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio)",
-      "model": "vertex-anthropic/claude-sonnet-5-5",
+      "model": "agentrouter/claude-sonnet-5-5",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
       "tools": {
@@ -189,7 +189,7 @@
     },
     "genai": {
       "description": "Gen AI team researcher: LGAI Jira (board 749), LGA Confluence, lendo-genai GitHub org, lendo-genai-* GCP projects",
-      "model": "vertex-anthropic/claude-sonnet-5-5",
+      "model": "agentrouter/claude-sonnet-5-5",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
       "tools": {

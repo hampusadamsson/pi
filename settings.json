@@ -12,7 +12,7 @@
     "npm:@juicesharp/rpiv-todo"
   ],
   "theme": "my-theme",
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "defaultThinkingLevel": "medium",
   "httpIdleTimeoutMs": 900000,
   "enableInstallTelemetry": false,

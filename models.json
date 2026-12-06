@@ -29,7 +29,7 @@
 						"cacheRead": 0,
 						"cacheWrite": 0
 					},
-					"contextWindow": 32768,
+					"contextWindow": 100000,
 					"maxTokens": 8192,
 					"samplingParams": {
 						"temperature": 0.7,

@@ -1,7 +1,7 @@
 {
   "defaultModel": "claude-sonnet-5-5",
   "defaultProvider": "vertex-anthropic",
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "packages": [
     "npm:pi-zentui",
     "npm:@hypabolic/pi-hypa",

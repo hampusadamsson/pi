@@ -16,6 +16,10 @@
 				{
 					"id": "lmstudio/mlx-community/Qwen3.5-9B-MLX-4bit",
 					"reasoning": true,
+					"compat": {
+						"supportsReasoningEffort": false,
+						"thinkingFormat": "qwen-chat-template"
+					},
 					"input": [
 						"text"
 					],

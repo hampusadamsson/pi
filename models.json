@@ -55,7 +55,7 @@
 						"cacheWrite": 0
 					},
 					"contextWindow": 32768,
-					"maxTokens": 8192,
+					"maxTokens": 4096,
 					"samplingParams": {
 						"temperature": 0.7,
 						"top_p": 0.8,
@@ -867,6 +867,35 @@
 					}
 				}
 			]
+		},
+		"agent-router": {
+			"name": "Agent Router (homelab Envoy AI Gateway)",
+			"baseUrl": "http://192.168.1.156:8084/v1",
+			"api": "openai-completions",
+			"models": [
+				{
+					"id": "opencode-go/glm-5.3-flash",
+					"name": "GLM 5.3 Flash (homelab)",
+					"reasoning": true,
+					"input": [
+						"text"
+					],
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0
+					},
+					"contextWindow": 131072,
+					"maxTokens": 32768,
+					"compat": {
+						"supportsDeveloperRole": false,
+						"maxTokensField": "max_tokens"
+					}
+				}
+			],
+			"apiKey": "unused",
+			"authHeader": false
 		}
 	}
 }

@@ -8,7 +8,7 @@
   "roles": {
     "work": {
       "description": "Senior dev. Write and test code",
-      "model": "agentrouter/claude-sonnet-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "systemPrompt": "You are a developer. You are direct, efficient and brief.",
       "promptMode": "replace",
       "tools": {
@@ -31,7 +31,7 @@
     },
     "architect": {
       "description": "Delegator: plans and reviews, does all work through subagents",
-      "model": "agentrouter/claude-sonnet-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/architect.md",
       "tools": {
@@ -53,7 +53,7 @@
     },
     "researcher": {
       "description": "Research assistant with access to all skills (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio)",
-      "model": "agentrouter/claude-sonnet-5-5",
+      "model": "bifrost/vertex-anthropic/claude-sonnet-5-5",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
       "tools": {
@@ -128,7 +128,7 @@
     },
     "ticketor": {
       "description": "kb ticket manager",
-      "model": "agentrouter/claude-haiku-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "replace",
       "systemPrompt": "You manage tickets with the kb cli. This is the only way to manage tickets.",
       "tools": {
@@ -142,7 +142,7 @@
     },
     "small": {
       "description": "Trivial mechanical tasks: small edits, commits, verification runs. Cheapest role.",
-      "model": "agentrouter/claude-haiku-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "replace",
       "systemPrompt": "You are an agent working on a task. Your job is small, precise, mechanical edits and file operations. Follow the instructions exactly. Do not investigate, refactor or make judgement calls; if the task needs engineering judgement, say so instead of guessing.",
       "tools": {
@@ -163,7 +163,7 @@
     },
     "retriever": {
       "description": "Read-only information retrieval (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio) on the cheapest model",
-      "model": "agentrouter/claude-haiku-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/retriever.md",
       "tools": {
@@ -199,7 +199,7 @@
     },
     "genai": {
       "description": "Gen AI team researcher: LGAI Jira (board 749), LGA Confluence, lendo-genai GitHub org, lendo-genai-* GCP projects",
-      "model": "agentrouter/claude-sonnet-5-5",
+      "model": "bifrost/vertex-anthropic/claude-sonnet-5-5",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
       "tools": {
@@ -258,7 +258,7 @@
     },
     "humio": {
       "description": "Humio + Snowflake log/query investigation",
-      "model": "agentrouter/claude-haiku-5-5",
+      "model": "bifrost/vertex-anthropic/claude-haiku-5-5",
       "promptMode": "replace",
       "systemPromptFile": "prompts/humio.md",
       "tools": {
@@ -275,7 +275,7 @@
     },
     "jira-ro": {
       "description": "Read-only Jira",
-      "model": "agentrouter/claude-haiku-5-5",
+      "model": "bifrost/vertex-anthropic/claude-haiku-5-5",
       "promptMode": "replace",
       "systemPrompt": ".",
       "tools": {

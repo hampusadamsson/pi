@@ -1,9 +1,7 @@
 {
   "active": "work",
   "shellPolicy": {
-    "deny": [
-      "kubectl*"
-    ]
+    "deny": []
   },
   "roles": {
     "work": {
@@ -19,14 +17,36 @@
           "hypa_grep",
           "hypa_shell",
           "hypa_find",
-          "hypa_ls"
+          "hypa_ls",
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing"
         ],
         "deny": []
+      },
+      "shellPolicy": {
+        "deny": [
+          "kubectl delete *",
+          "kubectl apply *",
+          "kubectl edit *",
+          "kubectl patch *",
+          "kubectl create *",
+          "kubectl scale *",
+          "kubectl exec *",
+          "kubectl rollout restart *"
+        ]
       },
       "skills": [
         "obsidian",
         "github",
-        "kubectl"
+        "kubectl",
+        "grafana"
       ]
     },
     "architect": {
@@ -46,13 +66,12 @@
       },
       "skills": [
         "obsidian",
-        "github",
-        "genai-weekly"
+        "github"
       ],
       "hidden": false
     },
     "researcher": {
-      "description": "Research assistant with access to all skills (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio)",
+      "description": "Research assistant with access to all skills (GitHub, Obsidian vault)",
       "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
@@ -70,29 +89,33 @@
           "source_check",
           "fetch_content",
           "get_search_content",
-          "mcp__atlassian__confluence_add_label",
-          "mcp__atlassian__confluence_get_page",
-          "mcp__atlassian__confluence_create_page",
-          "mcp__atlassian__confluence_move_page",
-          "mcp__atlassian__confluence_search",
-          "mcp__atlassian__confluence_update_page_section",
-          "mcp__atlassian__confluence_get_page_children",
-          "mcp__atlassian__confluence_update_page",
-          "mcp__atlassian__confluence_get_space_page_tree",
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_create_issue",
-          "mcp__atlassian__jira_get_issue",
-          "mcp__atlassian__jira_update_issue",
-          "mcp__atlassian__jira_add_comment",
-          "mcp__atlassian__confluence_add_comment",
-          "mcp__atlassian__jira_transition_issue",
-          "mcp__atlassian__jira_get_transitions",
-          "mcp__atlassian__jira_get_create_fields",
           "tool_search",
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
-          "mcp__humio__get_config",
-          "mcp__snowflake__run_snowflake_query"
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing",
+          "mcp__mysharedbrain__note_history",
+          "mcp__mysharedbrain__recent_changes",
+          "mcp__mysharedbrain__create_note",
+          "mcp__mysharedbrain__update_note",
+          "mcp__mysharedbrain__append_note",
+          "mcp__mysharedbrain__patch_note",
+          "mcp__mysharedbrain__set_frontmatter",
+          "mcp__mysharedbrain__move_note",
+          "mcp__mysharedbrain__delete_note",
+          "mcp__mysharedbrain__restore_note",
+          "mcp__mysharedbrain__give_feedback",
+          "mcp__mysharedbrain__ask_question"
+        ]
+      },
+      "shellPolicy": {
+        "deny": [
+          "kubectl*"
         ]
       },
       "skills": [
@@ -101,8 +124,7 @@
         "vault-daily-raw",
         "vault-maintenance",
         "sync-vault-context",
-        "jira",
-        "confluence"
+        "grafana"
       ],
       "hidden": false
     },
@@ -153,7 +175,33 @@
           "hypa_grep",
           "hypa_shell",
           "hypa_find",
-          "hypa_ls"
+          "hypa_ls",
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing",
+          "mcp__mysharedbrain__note_history",
+          "mcp__mysharedbrain__recent_changes",
+          "mcp__mysharedbrain__create_note",
+          "mcp__mysharedbrain__update_note",
+          "mcp__mysharedbrain__append_note",
+          "mcp__mysharedbrain__patch_note",
+          "mcp__mysharedbrain__set_frontmatter",
+          "mcp__mysharedbrain__move_note",
+          "mcp__mysharedbrain__delete_note",
+          "mcp__mysharedbrain__restore_note",
+          "mcp__mysharedbrain__give_feedback",
+          "mcp__mysharedbrain__ask_question"
+        ]
+      },
+      "shellPolicy": {
+        "deny": [
+          "kubectl*"
         ]
       },
       "skills": [
@@ -172,87 +220,22 @@
           "hypa_grep",
           "hypa_find",
           "hypa_ls",
-          "mcp__atlassian__confluence_get_page",
-          "mcp__atlassian__confluence_search",
-          "mcp__atlassian__confluence_get_page_children",
-          "mcp__atlassian__confluence_get_space_page_tree",
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_get_issue",
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
           "tool_search",
-          "mcp__humio__get_config",
-          "mcp__snowflake__run_snowflake_query",
-          "codemode"
-        ]
-      },
-      "skills": [
-        "jira",
-        "confluence",
-        "github",
-        "obsidian",
-        "snowflake",
-        "humio",
-        "genai-weekly"
-      ],
-      "hidden": true
-    },
-    "genai": {
-      "description": "Gen AI team researcher: LGAI Jira (board 749), LGA Confluence, lendo-genai GitHub org, lendo-genai-* GCP projects",
-      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
-      "promptMode": "append",
-      "systemPromptFile": "prompts/researcher.md",
-      "tools": {
-        "allow": [
-          "edit",
-          "write",
-          "hypa_read",
-          "hypa_grep",
-          "hypa_shell",
-          "hypa_find",
-          "hypa_ls",
           "codemode",
-          "web_search",
-          "source_check",
-          "fetch_content",
-          "get_search_content",
-          "mcp__atlassian__confluence_add_label",
-          "mcp__atlassian__confluence_get_page",
-          "mcp__atlassian__confluence_create_page",
-          "mcp__atlassian__confluence_move_page",
-          "mcp__atlassian__confluence_search",
-          "mcp__atlassian__confluence_update_page_section",
-          "mcp__atlassian__confluence_get_page_children",
-          "mcp__atlassian__confluence_update_page",
-          "mcp__atlassian__confluence_get_space_page_tree",
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_create_issue",
-          "mcp__atlassian__jira_get_issue",
-          "mcp__atlassian__jira_update_issue",
-          "mcp__atlassian__jira_add_comment",
-          "mcp__atlassian__confluence_add_comment",
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
-          "tool_search",
-          "mcp__humio__get_config",
-          "mcp__snowflake__run_snowflake_query",
-          "mcp__atlassian__jira_transition_issue",
-          "mcp__atlassian__jira_get_transitions",
-          "mcp__atlassian__jira_get_create_fields"
+          "mcp__mysharedbrain__read_note",
+          "mcp__mysharedbrain__read_notes",
+          "mcp__mysharedbrain__list_notes",
+          "mcp__mysharedbrain__list_directory",
+          "mcp__mysharedbrain__get_frontmatter",
+          "mcp__mysharedbrain__search_by_tag",
+          "mcp__mysharedbrain__search_notes",
+          "mcp__mysharedbrain__get_backlinks",
+          "mcp__mysharedbrain__get_outgoing"
         ]
       },
       "skills": [
-        "jira",
-        "confluence",
         "github",
-        "obsidian",
-        "snowflake",
-        "vault-daily-raw",
-        "vault-maintenance",
-        "humio",
-        "dml-service-documentation",
-        "ml-model-docs-sync",
-        "sync-vault-context"
+        "obsidian"
       ],
       "hidden": false
     },

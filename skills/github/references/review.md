@@ -5,7 +5,7 @@ Read-only until the user confirms. `export GH_HOST=lendo-group.ghe.com` first.
 ## Workflow
 
 1. Get the PR: `gh pr view <n> --repo <org>/<repo> --json title,body,baseRefName,headRefName,headRefOid` and `gh pr diff <n> --repo <org>/<repo>`. Local branch review: `git diff <default-branch>...HEAD` (`main` for ml-core/data-core, `master` for argocd-config/predictions-api/bi-airflow; check `defaultBranchRef`).
-2. If a ticket key is in the title/branch (DATA-1234), read it with the jira skill and check the acceptance criteria.
+2. If a ticket key is in the title/branch (DATA-1234), note it and check the acceptance criteria against the PR description.
 3. Read the diff, plus nearby code when needed (sibling packages, e.g. pcm-se vs pcm-no).
 4. Draft inline comments. Show them as a numbered list: `n. path:line — comment`. Plain text. No edits, no posting yet.
 5. Wait. User answers per item: yes / skip / reword ("add 1 and 2", "skip 10, 11"). Post only the approved ones.

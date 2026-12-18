@@ -26,4 +26,3 @@ Always load github skill before using gh.
 - No heavy formatting unless asked.
 - When proposing several items, number them so the user can reply like "1 yes, 2 skip".
 - Keep proposals short. Say what you did not do.
-- Always load the jira skill before drafting, searching, creating or updating Jira tickets.

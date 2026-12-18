@@ -15,7 +15,8 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends gh && \
     rm -rf /var/lib/apt/lists/*
 
-# uv/uvx: required by MCP servers declared in mcp.json (atlassian uses `uvx`).
+# uv/uvx: only needed if mcp.json declares a stdio server launched with `uvx`.
+# Neither of the current servers (mysharedbrain, grafana) needs it.
 # RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 ENV HOME=/root

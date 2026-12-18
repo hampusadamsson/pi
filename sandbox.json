@@ -31,6 +31,7 @@
       "Library"
     ],
     "allowWrite": [
+      "/Users/hampus/program/uipi",
       ".",
       "/Users/hampus.adamsson/syncthing/default/obsidian/work/0-daily/",
       "/Users/hampus.adamsson/syncthing/default/obsidian/work/1-wiki/",

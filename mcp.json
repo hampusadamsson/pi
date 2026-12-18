@@ -63,6 +63,21 @@
         "jira_get_create_fields": "direct",
         "confluence_add_comment": "direct"
       }
+    },
+    "grafana": {
+      "command": "mcp-grafana",
+      "args": [
+        "--tls-skip-verify",
+        "--disable-write",
+        "--disable-admin",
+        "--enabled-tools=loki,prometheus,datasource,search,alerting"
+      ],
+      "env": {
+        "GRAFANA_URL": "https://grafana.haadpi.duckdns.org:9443",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "$GRAFANA_SERVICE_ACCOUNT_TOKEN"
+      },
+      "exposure": "deferred",
+      "description": "Read-only Grafana MCP (mcp-grafana, go via brew): query Loki access logs (namespace=traefik) and Prometheus metrics on the homelab stack, plus datasource/dashboard/alert discovery. Talks to grafana.haadpi.duckdns.org:9443 as the Viewer service account; write/admin tools disabled."
     }
   }
 }

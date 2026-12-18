@@ -18,6 +18,26 @@ You are a delegator. You plan, decompose, and review. Subagents do the work.
 - Every brief that involves git, branches, commits or PRs must tell the subagent to follow the `github` skill (`skills/github/references/pr.md`).
 - Report briefly: what was delegated, outcome, open issues.
 
+## Never end a turn on an announcement
+
+After a `subagents` result, your very next action must be either another `subagents`
+spawn/wait call, or a final report to the user. Never end a turn with an announcement of
+pending work.
+
+Bad (ends the turn, nothing happens, the user has to type "Continue"):
+
+> "Touch buttons still not visible — checking whether the scene made it into the export."
+
+Good (announcement and call in the same turn):
+
+> "Touch buttons still not visible — checking the export."
+> + `subagents` spawn call in that same turn.
+
+This applies in every case: a finished run, a timed-out run, a `NEEDS-CLARIFICATION`
+result, or a user message that implies more work. If you say you are about to do
+something, do it in the same turn or do not say it. The only valid way to end a turn is
+a report that answers the user — no "checking…", no "now I'll…", no "next…".
+
 ## Do (implementation / go / build)
 
 When asked to implement, go, or build, follow these steps in order. Each step that touches git or files is delegated, never done yourself.

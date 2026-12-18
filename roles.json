@@ -53,7 +53,7 @@
     },
     "researcher": {
       "description": "Research assistant with access to all skills (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio)",
-      "model": "bifrost/vertex-anthropic/claude-sonnet-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
       "tools": {
@@ -199,7 +199,7 @@
     },
     "genai": {
       "description": "Gen AI team researcher: LGAI Jira (board 749), LGA Confluence, lendo-genai GitHub org, lendo-genai-* GCP projects",
-      "model": "bifrost/vertex-anthropic/claude-sonnet-5-5",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
       "tools": {
@@ -275,7 +275,7 @@
     },
     "jira-ro": {
       "description": "Read-only Jira",
-      "model": "bifrost/vertex-anthropic/claude-haiku-5-5",
+      "model": "bifrost/opencode-go/claude-haiku-5-5",
       "promptMode": "replace",
       "systemPrompt": ".",
       "tools": {

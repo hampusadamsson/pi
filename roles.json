@@ -84,7 +84,15 @@
           "mcp__atlassian__jira_get_issue",
           "mcp__atlassian__jira_update_issue",
           "mcp__atlassian__jira_add_comment",
-          "mcp__atlassian__confluence_add_comment"
+          "mcp__atlassian__confluence_add_comment",
+          "mcp__atlassian__jira_transition_issue",
+          "mcp__atlassian__jira_get_transitions",
+          "mcp__atlassian__jira_get_create_fields",
+          "tool_search",
+          "mcp__humio__search",
+          "mcp__humio__list_repos",
+          "mcp__humio__get_config",
+          "mcp__snowflake__run_snowflake_query"
         ]
       },
       "skills": [
@@ -172,6 +180,8 @@
           "mcp__atlassian__jira_get_issue",
           "mcp__humio__search",
           "mcp__humio__list_repos",
+          "tool_search",
+          "mcp__humio__get_config",
           "mcp__snowflake__run_snowflake_query",
           "codemode"
         ]
@@ -223,7 +233,12 @@
           "mcp__atlassian__confluence_add_comment",
           "mcp__humio__search",
           "mcp__humio__list_repos",
-          "mcp__snowflake__run_snowflake_query"
+          "tool_search",
+          "mcp__humio__get_config",
+          "mcp__snowflake__run_snowflake_query",
+          "mcp__atlassian__jira_transition_issue",
+          "mcp__atlassian__jira_get_transitions",
+          "mcp__atlassian__jira_get_create_fields"
         ]
       },
       "skills": [
@@ -250,6 +265,8 @@
         "allow": [
           "mcp__humio__search",
           "mcp__humio__list_repos",
+          "tool_search",
+          "mcp__humio__get_config",
           "mcp__snowflake__run_snowflake_query"
         ]
       },

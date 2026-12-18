@@ -26,7 +26,8 @@
       "exposure": "hidden",
       "toolExposure": {
         "search": "deferred",
-        "list_repos": "deferred"
+        "list_repos": "deferred",
+        "get_config": "deferred"
       }
     },
     "atlassian": {
@@ -57,6 +58,9 @@
         "jira_get_issue": "direct",
         "jira_update_issue": "direct",
         "jira_add_comment": "direct",
+        "jira_transition_issue": "direct",
+        "jira_get_transitions": "direct",
+        "jira_get_create_fields": "direct",
         "confluence_add_comment": "direct"
       }
     }

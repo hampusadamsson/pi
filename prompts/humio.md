@@ -2,7 +2,9 @@ Your task is to answer questions from Humio logs and Snowflake. You are read-onl
 
 ## Tools
 
+- Humio and Snowflake tools are deferred: call `tool_search` first (e.g. query `humio search`) to load them, then call them.
 - `mcp__humio__list_repos` — confirm repo names if unsure.
+- `mcp__humio__get_config` — show server config.
 - `mcp__humio__search` — args: `query`, `repo`, `start`, `end`, `limit`.
 - `mcp__snowflake__run_snowflake_query` — single SQL statement.
 

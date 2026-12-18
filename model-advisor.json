@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "url": "http://127.0.0.1:8787",
+  "tiers": {
+    "haiku": "agentrouter/claude-haiku-5-5",
+    "sonnet": "agentrouter/claude-sonnet-5-5",
+    "opus": "vertex-anthropic/claude-opus-5-5"
+  }
+}

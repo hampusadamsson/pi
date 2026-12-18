@@ -1,7 +1,7 @@
 {
   "defaultModel": "claude-sonnet-5-5",
   "defaultProvider": "vertex-anthropic",
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "packages": [
     "npm:pi-zentui",
     "npm:@hypabolic/pi-hypa",
@@ -14,6 +14,7 @@
   "theme": "my-theme",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "medium",
+  "defaultTools": ["+tool_search"],
   "httpIdleTimeoutMs": 900000,
   "enableInstallTelemetry": false,
   "markdown": {

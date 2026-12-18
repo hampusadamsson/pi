@@ -12,15 +12,16 @@ MCP only, never REST/CLI.
 - Always load this skill before any ticket draft or Jira write, even if the user only says "create a ticket" or "ticket for X". No slash command is needed.
 - Follow "Ticket format" and "DATA project conventions" below.
 - Map user phrases to custom fields (see Custom fields table):
-  - "platform" → Area `["Platform"]`
-  - "feature" → Task type `["new-development"]`
+  - "platform" → Area `"Platform"` (`customfield_11647`, single-select: `Platform`, `DE`, `DS`)
+  - Task type is not on the DATA create screen any more. Don't send it.
   - "epic horizon now" → Epic Horizon `"Now"`
 - Draft first, confirm before create.
 - If the user says "read ticket skill and re-propose", redo the draft from this skill.
 
 ## Invocation
 
-- Directly exposed tools (per `mcp.json`): `jira_search`, `jira_get_issue`, `jira_create_issue`, `jira_update_issue`, `jira_add_comment` — call as `mcp__atlassian__<tool>`.
+- Directly exposed tools (per `mcp.json`): `jira_search`, `jira_get_issue`, `jira_create_issue`, `jira_update_issue`, `jira_add_comment`, `jira_transition_issue`, `jira_get_transitions`, `jira_get_create_fields` — call as `mcp__atlassian__<tool>`.
+- Only roles that list these tools can use them (`researcher`, `genai`). `work`, `small` and `architect` have none: delegate Jira writes to a `researcher` subagent.
 - Every other Jira tool goes through the `mcp` proxy as `atlassian_<tool>`. Roles without the `mcp` tool (e.g. `researcher`) cannot call them:
 
 ```
@@ -42,6 +43,8 @@ Tool names below are written without prefix. Result text is JSON in `content[0].
 9. **Sprints/boards**: `jira_get_agile_boards`, `jira_get_sprints_from_board`, `jira_get_sprint_issues`, `jira_add_issues_to_sprint`.
 
 ### Known failures
+
+- **"Area is required. Business unit is required."**: the old multicheckbox IDs `customfield_11271`/`11272`/`11274` were sent. They are no longer on the create screen, so Jira ignores them. Use `customfield_11647` (Area) and `customfield_11646` (Business unit), both single-select, plain string values. Required on create: Area, Business unit, summary, project, issuetype, reporter.
 
 - `customfield_10014` (epic link) fails ("not on the appropriate screen"). Don't use it.
 - **Parent/epic link: pass `parent` as a plain string in `additional_fields`: `{"parent": "DATA-1816"}`.** The object form `{"parent": {"key": "..."}}` fails with `expected 'key' property to be a string`. The string form worked for Tasks under an Epic.
@@ -92,35 +95,30 @@ Board: <https://lendo-group.atlassian.net/jira/software/projects/DATA/boards/347
 
 ### Custom fields
 
-Verified by reading back issues: Area, Business unit, Epic Horizon, Task type, Rank, Start date. Flagged, Issue color and the integration fields are unverified.
+Verified against createmeta (`rest/api/3/issue/createmeta/DATA/issuetypes/10478`) and by reading back DATA-2475 and DATA-2479. Flagged, Issue color and the integration fields are unverified.
 
 | Field ID | Name | Type | Notes |
 | --- | --- | --- | --- |
-| `customfield_11271` | Area | multicheckbox | `Platform`, `DS`, `DE`, `AE` (sampled) |
-| `customfield_11274` | Task type | multicheckbox | `new-development`, `maintenance`, `tech-debt`, `ad-hoc` (lowercase-kebab; `onboarding` unverified) |
-| `customfield_11272` | Business unit | multicheckbox | `Sweden`, `Norway`, `Global`, `Internal` (sampled) |
-| `customfield_11273` | Epic Horizon | single-select | `Now`, `Next` (trailing space!) — sampled |
-| `customfield_10021` | Flagged | multi-checkbox | blockers |
+| `customfield_11647` | Area | single-select, **required** | `Platform`, `DE`, `DS` |
+| `customfield_11646` | Business unit | single-select, **required** | `Sweden`, `Norway`, `Denmark`, `Global`, `Internal` |
+| `customfield_11273` | Epic Horizon | single-select | `Now`, `Next`, `Later` |
+| `customfield_11396` | Local decision | single-select | `Yes`, `No` |
+| `customfield_10021` | Flagged | multi-checkbox | `Impediment` |
 | `customfield_10019` | Rank | system | never set |
 | `customfield_10015` | Start date | date | Epic only |
 | `customfield_10017` | Issue color | string | Epic only, unverified |
 | `customfield_10000`/`10668`/`10749` | Development/Design/Vulnerability | integration | never set |
+| ~~`customfield_11271`/`11272`/`11274`~~ | old Area / Business unit / Task type | multicheckbox, **legacy** | Not on the create screen. Ignored on create. |
 
-`jira_get_field_options` returns `[]` for the multicheckbox fields. Enumerate values from existing issues (run several orderings; sampled, not exhaustive):
+Value shapes: single-selects take a plain string, e.g. `"Platform"`. The MCP wraps it as `{"value": ...}`. Do not pass arrays. Options are Capitalised, no trailing space.
 
-```
-jira_search({ jql: 'project=DATA AND "Task type" is not EMPTY ORDER BY created DESC',
-  limit: 20, fields: 'customfield_11274' })
-```
-
-Task type is lowercase-kebab-case; Area/Business unit/Epic Horizon are Capitalised. Subtasks usually have none set.
-
-Value shapes: Area, Business unit and Task type are arrays of plain strings, e.g. `["Platform"]`. Epic Horizon is a plain string, e.g. `"Now"` (no trailing space; `"Next "` has one). `tech-debt` and `Now` were accepted on create.
+If a create fails on a required field, read the live schema with `jira_get_create_fields({ issue_type_id: "10478" })`. Field IDs have changed before. Retry once with a corrected shape, then stop and report the exact error. Do not loop through variants.
 
 Create example:
 
 ```
 jira_create_issue({ project_key: "DATA", issue_type: "Task", summary, description,
+  assignee: "<email>",
   additional_fields: JSON.stringify({ priority: {name:"Medium"}, parent: "<OPEN_EPIC_KEY>",
-    customfield_11271: ["Platform"], customfield_11274: ["new-development"] }) })
+    customfield_11647: "Platform", customfield_11646: "Internal" }) })
 ```

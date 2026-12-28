@@ -42,9 +42,7 @@ curl -s -H "Authorization: Bearer $TOK" -G "$G/api/datasources/proxy/uid/prometh
   --data-urlencode 'query=count by (job) (up)'
 ```
 
-`$G/api/health` is the cheap "is Grafana alive" probe. Both `*.int` and the
-`*.haadpi.duckdns.org` hostnames are LAN-only; the `.int` SAN is the one the
-wildcard cert carries.
+`$G/api/health` is the cheap "is Grafana alive" probe. All `*.int.hampusadamsson.com` routes are LAN-only; the `.int` SAN is the one the wildcard cert carries.
 
 ## Datasources
 

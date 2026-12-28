@@ -45,7 +45,7 @@
         "GRAFANA_SERVICE_ACCOUNT_TOKEN": "$GRAFANA_SERVICE_ACCOUNT_TOKEN"
       },
       "exposure": "deferred",
-      "description": "Read-only Grafana MCP (mcp-grafana, go via brew): query Loki access logs (namespace=traefik) and Prometheus metrics on the homelab stack, plus datasource/dashboard/alert discovery. Talks to grafana.int.hampusadamsson.com:9443 as the Viewer service account; write/admin tools disabled."
+      "description": "Read-only Grafana MCP (mcp-grafana, go via brew): query Loki access logs (namespace=traefik) and Prometheus metrics on the homelab stack, plus datasource/dashboard/alert discovery. Talks to grafana.int.hampusadamsson.com:9443 as the Viewer service account; write/admin tools disabled. `mcp-grafana` is the brew binary on the Mac; it is not installed in the uipi image, where this server cannot spawn."
     }
   }
 }

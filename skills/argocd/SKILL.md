@@ -27,7 +27,7 @@ The wrapper picks the mode automatically. You never pass `--core`, `--insecure`,
 or `--grpc-web` yourself — it adds them.
 
 Endpoints are **LAN-only** behind the `internal-lan-only` middleware
-(`argocd.haadpi.duckdns.org:9443`, self-signed cert, expires Jan 2027).
+(`argocd.int.hampusadamsson.com:9443`, self-signed cert, expires Jan 2027).
 Off-LAN, use `--port-forward -n argocd svc/argocd-server`.
 
 ### Never do this
@@ -41,7 +41,7 @@ If the session token expires (24h), the user logs in **themselves** and types
 the password at the prompt:
 
 ```bash
-argocd login argocd.haadpi.duckdns.org:9443 --username admin
+argocd login argocd.int.hampusadamsson.com:9443 --username admin
 ```
 
 The wrapper injects `--insecure --grpc-web` for that call.

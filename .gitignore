@@ -4,8 +4,8 @@ mcp-oauth/
 models-store.json
 # models.json is NOT a secret here: it holds `"apiKey": "$BIFROST_API_KEY"`,
 # a name pi resolves at request time, never a literal key. It is committed on
-# purpose so the uipi image (which bakes this branch) gets the bifrost provider
-# at all.
+# purpose so the uipi image, which bakes this branch at build time, gets the
+# bifrost provider at all.
 
 # Cache
 cache/
@@ -26,3 +26,6 @@ npm/node_modules
 /.hypa/hypa.db
 /web-search-cache
 /sessions-subagents
+/paseo.txt
+/agentrouter-limits.json
+/agentrouter-usage.json

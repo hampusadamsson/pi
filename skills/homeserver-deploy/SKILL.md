@@ -109,7 +109,7 @@ image:
   tag: sha-<7>            # bumper owns this line after the first publish
   pullPolicy: Always
 app:
-  host: <app>.haadpi.duckdns.org   # documentation only when the route is central
+  host: <app>.int.hampusadamsson.com   # documentation only when the route is central
   port: 8000
 storage:                  # only when the app owns a PVC
   size: 1Gi
@@ -143,9 +143,10 @@ the edge).
   namespace-scoped) and mount via `existingPvc` + `subPath`
   `Sync/obsidian/work`; books use `Sync/obsidian/writing/<book>`. Their
   `templates/pvc.yaml` is a comment-only stub. Never create a second claim over
-  the vault.
+  the vault. An app that moves to its own namespace loses the vault mount —
+  grant it via the vault's own MCP/API instead of a cross-namespace PVC.
 - **`readOnly: false` on the vault is a real write path into the notes.** Grant
-  it only when editing the vault is the app's job (pi, uipi, mysharedbrain,
+  it only when editing the vault is the app's job (pi, mysharedbrain,
   openhands) and say so in a comment.
 - **Permissions:** prefer the `kb` pattern — app runs as its own uid with a root
   init container doing `chown -R <uid>:<uid> /data`. Use `runAsUser: 0` only for
@@ -162,7 +163,7 @@ the edge).
 
 ## Exposure: the three route shapes
 
-Default host `<app>.haadpi.duckdns.org`, entrypoint `internal` (port 9443), LAN
+Default host `<app>.int.hampusadamsson.com`, entrypoint `internal` (port 9443), LAN
 allowlist attached automatically by the root chart.
 
 | Shape | How | Use when |
@@ -239,7 +240,7 @@ Then commit + push to `main` (message style: `feat(<app>): …`,
 `fix(<app>): …`, `chore(images): bump <app>`), and verify read-only:
 `argocd app get argocd/<app>`, `kubectl -n <app> get pods,pvc`, then `curl` the
 route (plain routes: `http://192.168.1.156:80xx`; internal:
-`https://<app>.haadpi.duckdns.org:9443`).
+`https://<app>.int.hampusadamsson.com:9443`).
 
 ## Assumptions to confirm before building, not after
 

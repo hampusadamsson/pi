@@ -112,7 +112,7 @@ If something breaks after the push: fix forward with another commit, or
 
 - New app → entry in `applications:` with a quoted `syncWave`, a chart in
   `charts/<app>/`, a route, and a homepage tile. Missing any of those = not done.
-- New routes default to **internal** (`<app>.haadpi.duckdns.org`, port 9443,
+- New routes default to **internal** (`<app>.int.hampusadamsson.com`, port 9443,
   LAN allowlist). Public needs explicit user approval.
 - Anything that stores data gets a PVC. No `emptyDir`, no `hostPath`.
 - No secrets in git. SealedSecrets or an `existingSecret` reference.
@@ -159,9 +159,10 @@ kubectl get certificate -A
 ```
 
 Namespaces you'll see: `argocd`, `traefik`, `cert-manager`, `sealed-secrets`,
-`monitoring`, `syncthing` (vault + 5 apps), `homepage`, plus one per app.
+`monitoring`, `syncthing` (the vault and its consumers), `pi` (uipi), `homepage`,
+plus one per app.
 
-The Homepage UI (`homepage.haadpi.duckdns.org:9443`) is the service directory —
+The Homepage UI (`homepage.int.hampusadamsson.com:9443`) is the service directory —
 every exposed service has a tile. If something is reachable but has no tile,
 that's an incomplete change, not a cosmetic one.
 

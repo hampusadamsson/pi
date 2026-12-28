@@ -18,7 +18,6 @@
     "+tool_search"
   ],
   "httpIdleTimeoutMs": 900000,
-  "httpProxy": "http://127.0.0.1:9444",
   "enableInstallTelemetry": false,
   "markdown": {
     "mermaid": "streaming"

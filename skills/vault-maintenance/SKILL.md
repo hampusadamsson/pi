@@ -33,7 +33,7 @@ Index every page in `1-wiki/` (`hypa_find`). Build the entity list: one entity =
 
 ### 3. Reference check
 
-- **`resource:` frontmatter** — re-read each pointer (repo, Confluence page, table, daily note). Diff source against the page. Flag new info, stale info, and changed facts.
+- **`resource:` frontmatter** — re-read each pointer (repo, table, daily note). Diff source against the page. Flag new info, stale info, and changed facts.
 - **`# Links` operational URLs** — verify each still resolves. Flag dead or moved links.
 - **`[[wikilinks]]`** — verify every target exists. Flag broken links (propose fixing or unlinking) and orphans (pages with no inbound `[[link]]`).
 

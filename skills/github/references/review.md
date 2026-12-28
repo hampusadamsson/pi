@@ -5,7 +5,7 @@ Read-only until the user confirms. `export GH_HOST=lendo-group.ghe.com` first.
 ## Workflow
 
 1. Get the PR: `gh pr view <n> --repo <org>/<repo> --json title,body,baseRefName,headRefName,headRefOid` and `gh pr diff <n> --repo <org>/<repo>`. Local branch review: `git diff <default-branch>...HEAD` (`main` for ml-core/data-core, `master` for argocd-config/predictions-api/bi-airflow; check `defaultBranchRef`).
-2. If a ticket key is in the title/branch (DATA-1234), read it with the jira skill and check the acceptance criteria.
+2. If a ticket key is in the title/branch (DATA-1234), read the ticket (if you have a tool for it) and check the acceptance criteria.
 3. Read the diff, plus nearby code when needed (sibling packages, e.g. pcm-se vs pcm-no).
 4. Draft inline comments. Show them as a numbered list: `n. path:line — comment`. Plain text. No edits, no posting yet.
 5. Wait. User answers per item: yes / skip / reword ("add 1 and 2", "skip 10, 11"). Post only the approved ones.
@@ -32,10 +32,10 @@ Each posting needs fresh confirmation for that review. No confirmation, no write
 - Duplication: constants or logic copied across files/packages; ask for one shared module/helper.
 - Resources: requests/limits vs real usage (Grafana), scheduling, rollout settings, timeouts vs worst case.
 - Retries: only transient errors? backoff length? idempotent?
-- Logging/observability: JSON logs, Humio, correlation_id, no request bodies/PII, log noise.
+- Logging/observability: JSON logs, correlation_id, no request bodies/PII, log noise.
 - CI/workflows: pin actions by hash, `--force-with-lease`, `cancel-in-progress`/`timeout-minutes`, `continue-on-error`, failure Slack step on main, triggers for changed paths.
 - Docker: use defaults over chown/chmod, `.dockerignore` (e.g. `.pem`), redundant steps.
-- Data/DB: upsert cost per row, overwrite vs history, null `updated_at`, table in Snowflake ingest, migration.
+- Data/DB: upsert cost per row, overwrite vs history, null `updated_at`, migration.
 - API shape: bare list vs object, validation edge cases (0.0), batch limits vs tests.
 - Terraform/IAM: permission scope, removed resources still referenced, plan output.
 - Tests live in `tests/`, not `src/`. Deps in groups (dev/prod). Tmp files via context managers.
@@ -47,4 +47,4 @@ Each posting needs fresh confirmation for that review. No confirmation, no write
 - "Is there a reason not to cancel the run in progress? With `false`, one hung run holds the group and every later run waits behind it. Could we set it to `true`, or add `timeout-minutes`?"
 - "Should we only retry on transient errors, like OperationalError? Right now I think a data error would also wait about 7 seconds of backoff before failing. Maybe there is a reason I'm missing."
 - "This is a bit excessive I think. It averages about 60 MB in prod. Can we have memory request 128 and limit 256? It would improve scheduling."
-- "Does this work with json logging and propagate well to Humio?"
+- "Does this work with json logging and propagate cleanly?"

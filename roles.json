@@ -46,14 +46,13 @@
       },
       "skills": [
         "obsidian",
-        "github",
-        "genai-weekly"
+        "github"
       ],
       "hidden": false
     },
     "researcher": {
-      "description": "Research assistant with access to all skills (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio)",
-      "model": "bifrost/vertex-anthropic/claude-sonnet-5-5",
+      "description": "Research assistant (GitHub, Obsidian)",
+      "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
       "tools": {
@@ -70,29 +69,7 @@
           "source_check",
           "fetch_content",
           "get_search_content",
-          "mcp__atlassian__confluence_add_label",
-          "mcp__atlassian__confluence_get_page",
-          "mcp__atlassian__confluence_create_page",
-          "mcp__atlassian__confluence_move_page",
-          "mcp__atlassian__confluence_search",
-          "mcp__atlassian__confluence_update_page_section",
-          "mcp__atlassian__confluence_get_page_children",
-          "mcp__atlassian__confluence_update_page",
-          "mcp__atlassian__confluence_get_space_page_tree",
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_create_issue",
-          "mcp__atlassian__jira_get_issue",
-          "mcp__atlassian__jira_update_issue",
-          "mcp__atlassian__jira_add_comment",
-          "mcp__atlassian__confluence_add_comment",
-          "mcp__atlassian__jira_transition_issue",
-          "mcp__atlassian__jira_get_transitions",
-          "mcp__atlassian__jira_get_create_fields",
-          "tool_search",
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
-          "mcp__humio__get_config",
-          "mcp__snowflake__run_snowflake_query"
+          "tool_search"
         ]
       },
       "skills": [
@@ -100,9 +77,7 @@
         "obsidian",
         "vault-daily-raw",
         "vault-maintenance",
-        "sync-vault-context",
-        "jira",
-        "confluence"
+        "sync-vault-context"
       ],
       "hidden": false
     },
@@ -162,7 +137,7 @@
       "hidden": true
     },
     "retriever": {
-      "description": "Read-only information retrieval (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio) on the cheapest model",
+      "description": "Read-only information retrieval (GitHub, Obsidian) on the cheapest model",
       "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/retriever.md",
@@ -172,119 +147,14 @@
           "hypa_grep",
           "hypa_find",
           "hypa_ls",
-          "mcp__atlassian__confluence_get_page",
-          "mcp__atlassian__confluence_search",
-          "mcp__atlassian__confluence_get_page_children",
-          "mcp__atlassian__confluence_get_space_page_tree",
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_get_issue",
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
           "tool_search",
-          "mcp__humio__get_config",
-          "mcp__snowflake__run_snowflake_query",
           "codemode"
         ]
       },
       "skills": [
-        "jira",
-        "confluence",
         "github",
-        "obsidian",
-        "snowflake",
-        "humio",
-        "genai-weekly"
+        "obsidian"
       ],
-      "hidden": true
-    },
-    "genai": {
-      "description": "Gen AI team researcher: LGAI Jira (board 749), LGA Confluence, lendo-genai GitHub org, lendo-genai-* GCP projects",
-      "model": "bifrost/vertex-anthropic/claude-sonnet-5-5",
-      "promptMode": "append",
-      "systemPromptFile": "prompts/researcher.md",
-      "tools": {
-        "allow": [
-          "edit",
-          "write",
-          "hypa_read",
-          "hypa_grep",
-          "hypa_shell",
-          "hypa_find",
-          "hypa_ls",
-          "codemode",
-          "web_search",
-          "source_check",
-          "fetch_content",
-          "get_search_content",
-          "mcp__atlassian__confluence_add_label",
-          "mcp__atlassian__confluence_get_page",
-          "mcp__atlassian__confluence_create_page",
-          "mcp__atlassian__confluence_move_page",
-          "mcp__atlassian__confluence_search",
-          "mcp__atlassian__confluence_update_page_section",
-          "mcp__atlassian__confluence_get_page_children",
-          "mcp__atlassian__confluence_update_page",
-          "mcp__atlassian__confluence_get_space_page_tree",
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_create_issue",
-          "mcp__atlassian__jira_get_issue",
-          "mcp__atlassian__jira_update_issue",
-          "mcp__atlassian__jira_add_comment",
-          "mcp__atlassian__confluence_add_comment",
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
-          "tool_search",
-          "mcp__humio__get_config",
-          "mcp__snowflake__run_snowflake_query",
-          "mcp__atlassian__jira_transition_issue",
-          "mcp__atlassian__jira_get_transitions",
-          "mcp__atlassian__jira_get_create_fields"
-        ]
-      },
-      "skills": [
-        "jira",
-        "confluence",
-        "github",
-        "obsidian",
-        "snowflake",
-        "vault-daily-raw",
-        "vault-maintenance",
-        "humio",
-        "dml-service-documentation",
-        "ml-model-docs-sync",
-        "sync-vault-context"
-      ],
-      "hidden": false
-    },
-    "humio": {
-      "description": "Humio + Snowflake log/query investigation",
-      "model": "bifrost/vertex-anthropic/claude-haiku-5-5",
-      "promptMode": "replace",
-      "systemPromptFile": "prompts/humio.md",
-      "tools": {
-        "allow": [
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
-          "tool_search",
-          "mcp__humio__get_config",
-          "mcp__snowflake__run_snowflake_query"
-        ]
-      },
-      "skills": [],
-      "hidden": true
-    },
-    "jira-ro": {
-      "description": "Read-only Jira",
-      "model": "bifrost/vertex-anthropic/claude-haiku-5-5",
-      "promptMode": "replace",
-      "systemPrompt": ".",
-      "tools": {
-        "allow": [
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_get_issue"
-        ]
-      },
-      "skills": [],
       "hidden": true
     }
   }

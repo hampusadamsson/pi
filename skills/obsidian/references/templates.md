@@ -11,7 +11,7 @@ title: ""
 description: ""              # one line, LLM-searchable summary
 tags: [type/reference, status/seedling]
 timestamp: {{date}}
-resource: []                # source-of-truth the agent re-reads to refresh this page (repo, Confluence, table, daily note). NOT operational links — those go in # Links
+resource: []                # source-of-truth the agent re-reads to refresh this page (repo, table, daily note). NOT operational links — those go in # Links
 ---
 
 Short plain-language description of the subject and why it matters.
@@ -61,7 +61,7 @@ title: ""
 description: ""              # one line, LLM-searchable summary
 tags: [type/tool, tool/managed, system/, status/active]
 timestamp: {{date}}
-resource: []                # source-of-truth the agent re-reads to refresh this page (vendor docs, repo, Confluence). NOT operational links — those go in # Links
+resource: []                # source-of-truth the agent re-reads to refresh this page (vendor docs, repo). NOT operational links — those go in # Links
 ---
 
 Short plain-language description of the tool and why we use it.
@@ -112,7 +112,7 @@ description: ""
 tags: [type/service, market/, system/, status/active]
 timestamp: {{date}}
 owner: dml                   # dml | lendo-se | lendo-no | lendo-pfm
-resource: []                # source-of-truth the agent re-reads to refresh this page (repo, Confluence). NOT operational links — those go in # Links
+resource: []                # source-of-truth the agent re-reads to refresh this page (repo). NOT operational links — those go in # Links
 ---
 
 Short plain-language description of the service.
@@ -139,7 +139,6 @@ Deploy, retrain, debug, call the API — common tasks with a runnable example.
 | What | Link |
 | Repo | [github](url) |
 | Dashboard | [grafana](url) |
-| Confluence | [page](url) |
 
 # Incidents
 
@@ -147,14 +146,14 @@ Known issues + runbooks. Symptom → cause → fix.
 
 # Depends / Surfaces
 
-- Depends: [[snowflake]] [[rabbitmq]]
+- Depends: [[rabbitmq]]
 - Surfaces: [[inbox-se]] [[admin-se]]   (where it renders, if applicable)
 
 # Changelog
 
 Dated entries, newest first. Format: `- YYYY-MM-DD — what changed — source`
 
-- YYYY-MM-DD — what changed — source (PR / Confluence / daily note)
+- YYYY-MM-DD — what changed — source (PR / daily note)
 
 # See also
 

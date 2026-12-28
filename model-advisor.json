@@ -4,6 +4,6 @@
   "tiers": {
     "haiku": "agentrouter/claude-haiku-5-5",
     "sonnet": "agentrouter/claude-sonnet-5-5",
-    "opus": "vertex-anthropic/claude-opus-5-5"
+    "opus": "bifrost/opencode-go/deepseek-v4-pro"
   }
 }

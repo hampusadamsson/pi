@@ -52,7 +52,7 @@ File tools only: `hypa_read`, `hypa_grep`, `hypa_find`, `hypa_ls`, `edit`, `writ
 4. **Distill** into correct map: `tools/` (managed/local CLIs), `services/` (`owner:` set), `platform/` (architecture/standards/RFCs), `howto/` (cross-tool techniques), `private/` realms (family/learning/projects/dev/career/ai).
 5. **Cross-link** `[[related]]` on every integration.
 6. **Resolve contradictions**: newer source wins, keep page internally consistent.
-7. **Set `resource`** frontmatter = source-of-truth to re-read (repo/Confluence/table/daily note). `# Links` = operational URLs for people. Never mix.
+7. **Set `resource`** frontmatter = source-of-truth to re-read (repo/table/daily note). `# Links` = operational URLs for people. Never mix.
 8. **Fix links** on rename: update `[[links]]` pointing to the old name.
 
 ## Note format (OKF)

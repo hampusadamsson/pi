@@ -17,7 +17,7 @@ Max depth 2 under a realm.
 
 | Map | Holds |
 | --- | --- |
-| `tools/` | Platforms & CLIs you USE. Managed SaaS (`tool/managed`: argocd, snowflake) or local CLI (`tool/local`: k9s, uv, gh). Ref manual per page. |
+| `tools/` | Platforms & CLIs you USE. Managed SaaS (`tool/managed`: argocd, grafana) or local CLI (`tool/local`: k9s, uv, gh). Ref manual per page. |
 | `services/` | Things WE deploy or integrate: coded services, models, market frontends. `owner:` set. |
 | `platform/` | Architecture, standards, roadmap, RFCs, gitops concept, `.canvas` diagrams. |
 | `howto/` | Cross-tool techniques only. Tool-specific steps go in that tool's page. |
@@ -98,7 +98,7 @@ No title heading in the body — the filename is the title.
 - `description` — one line, optimised for LLM search.
 - `tags` — hierarchical, from the vocabulary below.
 - `timestamp` — the template shows `{{date}}` as a placeholder for Obsidian's own template-insertion syntax. When the agent creates/edits a page substitute the actual current date (`YYYY-MM-DD`) — never leave the literal string `{{date}}` in a saved note.
-- `resource` — machine-readable pointer(s) to the source of truth the agent reads to refresh this page (repo path, Confluence URL, Snowflake table, source daily note). For the LLM, not humans. String or list. Human/operational URLs (console stage/prod, dashboards) go in the `# Links` section, not here.
+- `resource` — machine-readable pointer(s) to the source of truth the agent reads to refresh this page (repo path, URL, table, source daily note). For the LLM, not humans. String or list. Human/operational URLs (console stage/prod, dashboards) go in the `# Links` section, not here.
 - `# Links` — in-body table of operational URLs for people: console (stage/prod), docs, dashboards.
 - `owner` — services only: who owns the code (`dml` = ours; `lendo-se`/`lendo-no`/`lendo-pfm` = integrate). Kreddy = `lendo-pfm`.
 
@@ -144,7 +144,7 @@ Use these only. Request approval before adding a new tag. Folders carry domain; 
 
 ### system/ (one per tool/service, matches page name)
 
-e.g. `system/argocd`, `system/gke`, `system/snowflake`, `system/humio`, `system/airflow`, `system/rabbitmq`, `system/confluence`, `system/jira`, `system/github`, `system/pcm`, `system/soc`, `system/irm`, `system/prediction-api`, `system/inbox`, `system/admin`
+e.g. `system/argocd`, `system/gke`, `system/grafana`, `system/airflow`, `system/rabbitmq`, `system/github`, `system/pcm`, `system/soc`, `system/irm`, `system/prediction-api`, `system/inbox`, `system/admin`
 
 ### project/ (hierarchical: parent + country/variant)
 

@@ -8,28 +8,28 @@ Verified against `lendo-data-ml/ml-core`; default for other repos on `lendo-grou
 
 ## Branch names
 
-`<type>/<ticket>-<short-description>`, all lowercase, ticket preferred.
+`<type>/<short-description>`, all lowercase.
 
 ```
-feat/data-1234-something-done
-chore/data-1412-something-cleanup
-fix/some-hotfix-with-no-ticket      # only when there is no ticket
+feat/add-multi-highlight
+chore/update-dependencies
+fix/some-hotfix
 ```
 
-Types: `feat`, `fix`, `chore` (plus `docs`, `ci`, `refactor`, `test` when they fit). The ticket is the Jira key, lowercased (`DATA-1234` becomes `data-1234`).
+Types: `feat`, `fix`, `chore` (plus `docs`, `ci`, `refactor`, `test` when they fit). A ticket/issue key in the description is welcome when you already have one (`<type>/<key>-<short-description>`, lowercased, e.g. `feat/data-1234-something-done`) — never invent one.
 
 ## Commit messages and PR title
 
-Always Conventional Commits, all lowercase, imperative, no trailing period, no emojis. Ticket goes right after the colon.
+Always Conventional Commits, all lowercase, imperative, no trailing period, no emojis. If there is a ticket key, it goes right after the colon.
 
 ```
-<type>[(scope)]: <ticket> <description>
+<type>[(scope)]: [<ticket>] <description>
 
 feat: data-1234 add multi highlight
-feat(api): data-123 add user registration endpoint
+feat(api): add user registration endpoint
 fix(auth): data-233 correct token expiry bug
-fix: resolve hotfix with no ticket
-chore: data-1412 update dependencies
+fix: resolve hotfix
+chore: update dependencies
 feat(db)!: data-22 migrate to postgres        # breaking change, explain in a BREAKING CHANGE: footer
 ```
 
@@ -37,7 +37,7 @@ PRs are **squash-merged**, so the **PR title becomes the commit on `main`**. The
 
 ## Pull request body
 
-- Jira ticket URL
+- Ticket/issue URL, if there is one
 - Related PRs
 - What the change is and why
 - Checklist: tests added or updated, reviewed, feature flag if needed, ticket linked

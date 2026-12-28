@@ -12,11 +12,7 @@
       "*.github.com",
       "*.ghe.com",
       "raw.githubusercontent.com",
-      "*.pypi.org",
-      "*.atlassian.net",
-      "*.atlassian.com",
-      "*.lendo.dev",
-      "*.lendo.se"
+      "*.pypi.org"
     ],
     "deniedDomains": []
   },

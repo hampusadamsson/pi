@@ -1,8 +1,5 @@
 {
   "active": "work",
-  "shellPolicy": {
-    "deny": []
-  },
   "roles": {
     "work": {
       "description": "Senior dev. Write and test code",
@@ -30,6 +27,12 @@
         ],
         "deny": []
       },
+      "skills": [
+        "obsidian",
+        "github",
+        "kubectl",
+        "grafana"
+      ],
       "shellPolicy": {
         "deny": [
           "kubectl delete *",
@@ -41,13 +44,7 @@
           "kubectl exec *",
           "kubectl rollout restart *"
         ]
-      },
-      "skills": [
-        "obsidian",
-        "github",
-        "kubectl",
-        "grafana"
-      ]
+      }
     },
     "architect": {
       "description": "Delegator: plans and reviews, does all work through subagents",
@@ -71,7 +68,7 @@
       "hidden": false
     },
     "researcher": {
-      "description": "Research assistant with access to all skills (GitHub, Obsidian vault)",
+      "description": "Research assistant (GitHub, Obsidian)",
       "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/researcher.md",
@@ -90,6 +87,7 @@
           "fetch_content",
           "get_search_content",
           "tool_search",
+          "mcp__grafana__*",
           "mcp__mysharedbrain__read_note",
           "mcp__mysharedbrain__read_notes",
           "mcp__mysharedbrain__list_notes",
@@ -113,11 +111,6 @@
           "mcp__mysharedbrain__ask_question"
         ]
       },
-      "shellPolicy": {
-        "deny": [
-          "kubectl*"
-        ]
-      },
       "skills": [
         "github",
         "obsidian",
@@ -126,11 +119,16 @@
         "sync-vault-context",
         "grafana"
       ],
-      "hidden": false
+      "hidden": false,
+      "shellPolicy": {
+        "deny": [
+          "kubectl*"
+        ]
+      }
     },
     "local": {
       "description": "Basic edit tasks on local model (Mac mini)",
-      "model": "bifrost/lmstudio/mlx-community/Qwen3.8-27B-4bit",
+      "model": "bifrost/fermion/neutrino-2",
       "promptMode": "replace",
       "systemPrompt": "You are an agent working on a task.",
       "tools": {
@@ -199,18 +197,18 @@
           "mcp__mysharedbrain__ask_question"
         ]
       },
+      "skills": [
+        "github"
+      ],
+      "hidden": true,
       "shellPolicy": {
         "deny": [
           "kubectl*"
         ]
-      },
-      "skills": [
-        "github"
-      ],
-      "hidden": true
+      }
     },
     "retriever": {
-      "description": "Read-only information retrieval (Jira, Confluence, GitHub, Obsidian, Snowflake, Humio) on the cheapest model",
+      "description": "Read-only information retrieval (GitHub, Obsidian) on the cheapest model",
       "model": "bifrost/opencode-go/deepseek-v4.1-flash",
       "promptMode": "append",
       "systemPromptFile": "prompts/retriever.md",
@@ -237,38 +235,10 @@
         "github",
         "obsidian"
       ],
-      "hidden": false
-    },
-    "humio": {
-      "description": "Humio + Snowflake log/query investigation",
-      "model": "bifrost/vertex-anthropic/claude-haiku-5-5",
-      "promptMode": "replace",
-      "systemPromptFile": "prompts/humio.md",
-      "tools": {
-        "allow": [
-          "mcp__humio__search",
-          "mcp__humio__list_repos",
-          "tool_search",
-          "mcp__humio__get_config",
-          "mcp__snowflake__run_snowflake_query"
-        ]
-      },
-      "skills": [],
-      "hidden": true
-    },
-    "jira-ro": {
-      "description": "Read-only Jira",
-      "model": "bifrost/opencode-go/claude-haiku-5-5",
-      "promptMode": "replace",
-      "systemPrompt": ".",
-      "tools": {
-        "allow": [
-          "mcp__atlassian__jira_search",
-          "mcp__atlassian__jira_get_issue"
-        ]
-      },
-      "skills": [],
       "hidden": true
     }
+  },
+  "shellPolicy": {
+    "deny": []
   }
 }

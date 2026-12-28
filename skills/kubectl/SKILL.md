@@ -14,11 +14,19 @@ The cluster is the one and only: `https://192.168.1.156:6443`, a single K3s node
 called `server`. Check it once at the start of a session, before running the
 real work:
 
+When running **inside** the homelab cluster (the uipi/pi pod), kubectl
+authenticates via the mounted ServiceAccount instead of a laptop kubeconfig, so
+`kubectl cluster-info` reports `https://10.43.0.1:443` — the in-cluster API
+service, not the LAN address. That is still the one and only home cluster: the
+rule is "is it the home server?", i.e. server URL `192.168.1.156:6443` from a
+laptop kubeconfig **or** `10.43.0.1:443` / `kubernetes.default.svc` in-cluster,
+and one node `server` at `192.168.1.156`. Anything else = stop and ask.
+
 ```bash
 kubectl cluster-info
 ```
 
-Look at the server URL. It must be `192.168.1.156:6443`.
+Look at the server URL. It must be `192.168.1.156:6443` (laptop kubeconfig) or `10.43.0.1:443` / `kubernetes.default.svc` (in-cluster).
 
 If you want a second opinion (or the URL looks odd):
 

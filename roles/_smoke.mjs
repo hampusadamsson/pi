@@ -85,7 +85,7 @@ function freshOptions() {
 		contextFiles: [{ path: "/x/AGENTS.md", content: "ctx" }],
 		skills: [
 			{ name: "obsidian", description: "d" },
-			{ name: "jira", description: "d" },
+			{ name: "kubectl", description: "d" },
 		],
 	};
 }
@@ -150,7 +150,7 @@ await cmds.role.handler("architect", ctx);
 		"role text appended after existing append text",
 		(r.options.appendSystemPrompt ?? "").startsWith("USER APPENDED TEXT\n\n# Active role: architect"),
 	);
-	expect("skills filtered to role allowlist", !(r.options.skills ?? []).some((s) => s.name === "jira"));
+	expect("skills filtered to role allowlist", !(r.options.skills ?? []).some((s) => s.name === "kubectl"));
 }
 
 // ---- fallback: no structured options (older pi) keeps the forced-prompt path

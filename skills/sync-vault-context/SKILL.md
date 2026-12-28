@@ -50,7 +50,7 @@ Example:
 ```
 1. [edit] 1-wiki/work/tools/foo — session found `foo` now supports X; page says it doesn't. Proposed: patch "# Summary" to add X.
 2. [create] 1-wiki/work/tools/bar — new tool used this session, no page exists. Proposed: OKF stub with description + resource link.
-3. [frontmatter] 1-wiki/work/services/qux — session confirmed a new owner. Proposed: set `owner: dml`.
+3. [frontmatter] 1-wiki/work/services/qux — session confirmed a new owner. Proposed: set `owner: me`.
 ```
 
 Ask for clarification before proposing anything where placement, naming, or which page owns the fact is ambiguous — don't guess and don't silently skip it either.

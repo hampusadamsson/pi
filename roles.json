@@ -1,10 +1,5 @@
 {
   "active": "work",
-  "shellPolicy": {
-    "deny": [
-      "kubectl*"
-    ]
-  },
   "roles": {
     "work": {
       "description": "Senior dev. Write and test code",
@@ -69,7 +64,8 @@
           "source_check",
           "fetch_content",
           "get_search_content",
-          "tool_search"
+          "tool_search",
+          "mcp__grafana__*"
         ]
       },
       "skills": [
@@ -83,7 +79,7 @@
     },
     "local": {
       "description": "Basic edit tasks on local model (Mac mini)",
-      "model": "bifrost/lmstudio/mlx-community/Qwen3.8-27B-4bit",
+      "model": "bifrost/fermion/neutrino-2",
       "promptMode": "replace",
       "systemPrompt": "You are an agent working on a task.",
       "tools": {

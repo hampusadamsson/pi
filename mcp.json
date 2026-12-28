@@ -2,5 +2,22 @@
   "settings": {
     "mcpFooterStatus": "off"
   },
-  "mcpServers": {}
+  "mcpServers": {
+    "grafana": {
+      "command": "/home/uipi/.pi/agent/bin/mcp-grafana",
+      "args": [
+        "--tls-skip-verify",
+        "--disable-write",
+        "--disable-admin",
+        "--enabled-tools=loki,prometheus,datasource,search,alerting"
+      ],
+      "env": {
+        "GRAFANA_URL": "https://grafana.int.hampusadamsson.com:9443",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "$GRAFANA_SERVICE_ACCOUNT_TOKEN"
+      },
+      "description": "Read-only Grafana: Loki logs, Prometheus metrics, datasources, dashboard search, alerting read. Viewer service account, write+admin disabled.",
+      "enabled": true,
+      "exposure": "deferred"
+    }
+  }
 }

@@ -12,9 +12,11 @@
     "npm:@juicesharp/rpiv-todo"
   ],
   "theme": "my-theme",
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "defaultThinkingLevel": "medium",
-  "defaultTools": ["+tool_search"],
+  "defaultTools": [
+    "+tool_search"
+  ],
   "httpIdleTimeoutMs": 900000,
   "enableInstallTelemetry": false,
   "markdown": {

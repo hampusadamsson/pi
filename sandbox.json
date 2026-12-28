@@ -6,8 +6,13 @@
     "allowLocalBinding": true,
     "allowAllUnixSockets": true,
     "allowedDomains": [
+      "localhost",
+      "127.0.0.1",
+      "*.npmjs.org",
       "*.github.com",
       "*.ghe.com",
+      "raw.githubusercontent.com",
+      "*.pypi.org",
       "*.atlassian.net",
       "*.atlassian.com",
       "*.lendo.dev",
@@ -25,6 +30,7 @@
     "allowRead": [
       ".",
       "~/.config",
+      "~/.cache",
       "~/.local",
       "/Users/hampus.adamsson/syncthing/default/obsidian/work/0-daily/",
       "/Users/hampus.adamsson/syncthing/default/obsidian/work/1-wiki/",
@@ -32,9 +38,10 @@
     ],
     "allowWrite": [
       ".",
+      "/tmp",
+      "~/.cache",
       "/Users/hampus.adamsson/syncthing/default/obsidian/work/0-daily/",
-      "/Users/hampus.adamsson/syncthing/default/obsidian/work/1-wiki/",
-      "/tmp"
+      "/Users/hampus.adamsson/syncthing/default/obsidian/work/1-wiki/"
     ],
     "denyWrite": [
       ".env",

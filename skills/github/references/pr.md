@@ -1,10 +1,10 @@
 # Branch, commit and PR conventions + create-PR flow
 
-Verified against `lendo-data-ml/ml-core`; default for other repos on `lendo-group.ghe.com` unless they say otherwise. Always `export GH_HOST=lendo-group.ghe.com` first.
+Verified against the user's own `hampusadamsson/*` repos on `github.com`; never set `GH_HOST`.
 
 ## Protected branches
 
-`main`, `master`, `develop` are long-lived. `main` or `master` (whichever the repo uses) is the core branch. Never commit or push to them directly, and never force-push them. Check with `gh repo view <org>/<repo> --json defaultBranchRef`.
+`main`, `master`, `develop` are long-lived. `main` or `master` (whichever the repo uses) is the core branch. Never commit or push to them directly, and never force-push them. Check with `gh repo view hampusadamsson/<repo> --json defaultBranchRef`.
 
 ## Branch names
 
@@ -41,7 +41,6 @@ PRs are **squash-merged**, so the **PR title becomes the commit on `main`**. The
 - Related PRs
 - What the change is and why
 - Checklist: tests added or updated, reviewed, feature flag if needed, ticket linked
-- DB migration scripts: tell the Data&ML team in #lendo-db-updates-alerts
 
 If the repo has `.github/pull_request_template.md`, use it instead.
 
@@ -70,10 +69,10 @@ This is the only write flow in this skill. Show the plan and get an explicit yes
 ## Read-only PR research
 
 ```bash
-gh pr list --repo <org>/<repo> --state all --limit 30
-gh pr view <n> --repo <org>/<repo> --comments
-gh pr diff <n> --repo <org>/<repo>
-gh pr checks <n> --repo <org>/<repo>
-gh api repos/<org>/<repo>/pulls/<n>/comments --jq '.[].body'
-gh pr list --repo <org>/<repo> --search "<sha>" --state merged   # PR that introduced a commit
+gh pr list --repo hampusadamsson/<repo> --state all --limit 30
+gh pr view <n> --repo hampusadamsson/<repo> --comments
+gh pr diff <n> --repo hampusadamsson/<repo>
+gh pr checks <n> --repo hampusadamsson/<repo>
+gh api repos/hampusadamsson/<repo>/pulls/<n>/comments --jq '.[].body'
+gh pr list --repo hampusadamsson/<repo> --search "<sha>" --state merged   # PR that introduced a commit
 ```

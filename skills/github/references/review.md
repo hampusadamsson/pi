@@ -1,17 +1,17 @@
 # PR review (Hampus style)
 
-Read-only until the user confirms. `export GH_HOST=lendo-group.ghe.com` first.
+Read-only until the user confirms. Everything is under `hampusadamsson/` on `github.com` — never set `GH_HOST`.
 
 ## Workflow
 
-1. Get the PR: `gh pr view <n> --repo <org>/<repo> --json title,body,baseRefName,headRefName,headRefOid` and `gh pr diff <n> --repo <org>/<repo>`. Local branch review: `git diff <default-branch>...HEAD` (`main` for ml-core/data-core, `master` for argocd-config/predictions-api/bi-airflow; check `defaultBranchRef`).
+1. Get the PR: `gh pr view <n> --repo hampusadamsson/<repo> --json title,body,baseRefName,headRefName,headRefOid` and `gh pr diff <n> --repo hampusadamsson/<repo>`. Local branch review: `git diff <default-branch>...HEAD` (check `defaultBranchRef`; nearly all are `main`).
 2. If a ticket key is in the title/branch (DATA-1234), read the ticket (if you have a tool for it) and check the acceptance criteria.
-3. Read the diff, plus nearby code when needed (sibling packages, e.g. pcm-se vs pcm-no).
+3. Read the diff, plus nearby code when needed (sibling files/packages in the repo).
 4. Draft inline comments. Show them as a numbered list: `n. path:line — comment`. Plain text. No edits, no posting yet.
 5. Wait. User answers per item: yes / skip / reword ("add 1 and 2", "skip 10, 11"). Post only the approved ones.
 6. Post, one comment per item, on the exact line (use the PR head SHA):
-   `gh api repos/<org>/<repo>/pulls/<n>/comments -f body='...' -f commit_id=<headRefOid> -f path=<path> -F line=<line> -f side=RIGHT`
-   Or batch as one pending review (omit `event`): `gh api repos/<org>/<repo>/pulls/<n>/reviews --input review.json` (commit_id, comments[]).
+   `gh api repos/hampusadamsson/<repo>/pulls/<n>/comments -f body='...' -f commit_id=<headRefOid> -f path=<path> -F line=<line> -f side=RIGHT`
+   Or batch as one pending review (omit `event`): `gh api repos/hampusadamsson/<repo>/pulls/<n>/reviews --input review.json` (commit_id, comments[]).
 7. Never submit, approve or request changes unless the user says so. Default: leave comments/pending, the user submits in the browser. If asked to submit a summary: `gh pr review <n> --comment -b '...'`.
 8. Removing comments you posted: only when the user asks.
 

@@ -83,7 +83,7 @@ description: "Short, LLM-searchable summary"
 tags: [type/reference, status/seedling]
 timestamp: {{date}}
 resource: []   # authoritative source(s) the agent re-reads to update this page
-owner: ""      # services only: dml | lendo-se | lendo-no | lendo-pfm (Kreddy)
+owner: ""      # services only: who owns the code (free text)
 ---
 
 Short plain-language description of the subject. [[related-page]]
@@ -100,9 +100,7 @@ No title heading in the body — the filename is the title.
 - `timestamp` — the template shows `{{date}}` as a placeholder for Obsidian's own template-insertion syntax. When the agent creates/edits a page substitute the actual current date (`YYYY-MM-DD`) — never leave the literal string `{{date}}` in a saved note.
 - `resource` — machine-readable pointer(s) to the source of truth the agent reads to refresh this page (repo path, URL, table, source daily note). For the LLM, not humans. String or list. Human/operational URLs (console stage/prod, dashboards) go in the `# Links` section, not here.
 - `# Links` — in-body table of operational URLs for people: console (stage/prod), docs, dashboards.
-- `owner` — services only: who owns the code (`dml` = ours; `lendo-se`/`lendo-no`/`lendo-pfm` = integrate). Kreddy = `lendo-pfm`.
-
-`owner:` values: `dml`, `lendo-se`, `lendo-no`, `lendo-pfm` (= Kreddy).
+- `owner` — services only: who owns the code (free text, e.g. `me` or a team name).
 
 ## Writing style
 
@@ -136,7 +134,7 @@ Use these only. Request approval before adding a new tag. Folders carry domain; 
 
 ### market/ (market / business unit)
 
-`market/se`, `market/no`, `market/dk`, `market/kreddy` (Kreddy = `lendo-pfm` org/cluster)
+`market/se`, `market/no`, `market/dk`
 
 ### tool/ (nature of a tool page)
 
@@ -144,11 +142,11 @@ Use these only. Request approval before adding a new tag. Folders carry domain; 
 
 ### system/ (one per tool/service, matches page name)
 
-e.g. `system/argocd`, `system/gke`, `system/grafana`, `system/airflow`, `system/rabbitmq`, `system/github`, `system/pcm`, `system/soc`, `system/irm`, `system/prediction-api`, `system/inbox`, `system/admin`
+e.g. `system/argocd`, `system/grafana`, `system/airflow`, `system/rabbitmq`, `system/github`, `system/traefik`, `system/syncthing`
 
 ### project/ (hierarchical: parent + country/variant)
 
-`project/pcm` (`/no`, `/se`, `/dk`), `project/irm` (`/no`, `/kreddy`), `project/soc` (`/no`, `/se`), `project/ec`
+`project/<name>`
 
 ## Agent profile
 

@@ -111,7 +111,7 @@ title: ""
 description: ""
 tags: [type/service, market/, system/, status/active]
 timestamp: {{date}}
-owner: dml                   # dml | lendo-se | lendo-no | lendo-pfm
+owner: me                    # who owns the code (free text)
 resource: []                # source-of-truth the agent re-reads to refresh this page (repo). NOT operational links — those go in # Links
 ---
 
